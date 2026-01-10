@@ -1,23 +1,629 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <title>Home</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <!--
-      Need a visual blank slate?
-      Remove all code in `styles.css`!
-    -->
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="script.js"></script>
-  </head>
-  <body>
-    <nav>
-      <a href="/" aria-current="page">Home</a>
-      <a href="/page2.html">Other page</a>
-    </nav>
+
+    <!-- Schema.org FAQ 구조화 데이터 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "실비보험과 암보험, 꼭 둘 다 가입해야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실비보험은 실제 발생한 치료비(급여, 비급여)를 보장하고, 암보험은 암 진단 시 고액의 진단금을 지급합니다. 두 보험은 보장 목적이 다르므로, 암 치료에 필요한 진료비 외에 생활비, 간병비 등을 대비하기 위해 함께 가입하는 것이 유리합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실비보험 가입 시 갱신형과 비갱신형 중 무엇을 선택해야 할까요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실비보험은 대부분 갱신형으로만 판매됩니다. 갱신 시점에 보험료가 변동되며, 1년마다 갱신되고 15년마다 재가입을 통해 보장 내용을 변경할 수 있습니다. 비갱신형은 암보험 등 정액 보장 보험에서 선택이 가능합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "암보험 가입 후 언제부터 보장을 받을 수 있나요? (면책 기간)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "대부분의 암보험은 계약일로부터 90일간의 면책 기간이 있습니다. 이 기간 동안 암이 진단되면 보험금을 받을 수 없습니다. 또한, 1년 또는 2년 이내에 진단될 경우 보험금의 50%만 지급하는 감액 기간이 설정될 수 있으므로 가입 시 약관을 꼼꼼히 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "4세대 실비보험의 특징은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "4세대 실비보험은 보험료가 기존 세대에 비해 저렴해진 대신, 비급여 항목에 대한 자기부담금이 높아졌습니다. 또한 비급여 특약에 대해 보험금 청구 이력에 따라 할인/할증 제도가 적용되어, 의료 이용량이 적은 가입자는 보험료 할인을 받을 수 있습니다."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- 스타일: 부드럽고 다채로운 색, 타이틀 강조, 계층 구조 -->
+    <style>
+        :root {
+            --primary-color: #004d99; /* 딥 블루 */
+            --secondary-color: #007acc; /* 미디엄 블루 */
+            --accent-color: #a2d2ff; /* 라이트 블루 */
+            --highlight-color: #e0f3ff; /* 매우 연한 블루 */
+            --text-color: #222;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+            --btn-color: #ff6f61; /* 연어 핑크 */
+            --btn-hover: #ff4f3b; /* 짙은 연어 핑크 */
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--bg-white);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+
+        header h1 a {
+            color: var(--bg-white);
+            text-decoration: none;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--bg-white);
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 35px;
+        }
+
+        .cta-btn {
+            background-color: var(--btn-color);
+            color: var(--bg-white);
+            padding: 18px 45px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--btn-hover);
+            transform: translateY(-3px);
+        }
+
+        .compare-form-box {
+            background-color: var(--bg-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+        }
+
+        .compare-form-box h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .compare-form-box p {
+            text-align: center;
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .compare-form-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+
+        .compare-form-box input,
+        .compare-form-box select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        .content-section {
+            margin-top: 40px;
+            background-color: var(--bg-white);
+            padding: 60px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section h2 {
+            font-size: 2.8em;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .content-section h3 {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid var(--btn-color);
+            padding-left: 10px;
+        }
+
+        .content-section p {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+
+        .keyword-list {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .keyword-list li {
+            background-color: var(--secondary-color);
+            color: var(--bg-white);
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.9em;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 20px 0;
+        }
+
+        .faq-item h3 {
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.4em;
+            color: var(--primary-color);
+        }
+
+        .faq-item h3::after {
+            content: '+';
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active h3::after {
+            content: '-';
+            transform: rotate(180deg);
+        }
+
+        .faq-item p {
+            display: none;
+            padding-top: 10px;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .faq-item.active p {
+            display: block;
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: var(--bg-white);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9em;
+        }
+
+        footer a {
+            color: var(--bg-white);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .comparison-table th {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .comparison-table td {
+            background-color: #fcfcfc;
+        }
+
+        .data-visualization {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .data-visualization h4 {
+            font-size: 1.5em;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.4em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .cta-btn {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+
+            .compare-form-box {
+                padding: 25px;
+            }
+
+            .content-section h2 {
+                font-size: 2.2em;
+            }
+
+            .content-section h3 {
+                font-size: 1.5em;
+            }
+
+            .comparison-table {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1><a href="/">실비보험 암보험 비교센터</a></h1>
+        </div>
+    </header>
+
     <main>
-      <h1>Home page</h1>
+        <section class="hero">
+            <div class="container">
+                <h1>실비보험 암보험 완벽 비교: 2026년 최저가 견적 가이드</h1>
+                <p>국민 필수 보험 실비와 고액 암 치료 대비 암보험을 한 번에 비교하고, 개인별 맞춤 설계로 최대 할인 혜택을 찾아보세요.</p>
+                <div class="compare-form-box">
+                    <h2>실시간 무료 견적 비교 요청</h2>
+                    <p>간단한 정보 입력으로 주요 보험사별 실비보험 및 암보험 견적을 실시간으로 확인하고, 내 보험료를 절약하세요.</p>
+                    <form action="#" method="post">
+                        <label for="name">이름</label>
+                        <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required>
+                        <label for="phone">연락처</label>
+                        <input type="tel" id="phone" name="phone" placeholder="휴대폰 번호를 입력하세요" required>
+                        <label for="age">나이</label>
+                        <input type="number" id="age" name="age" placeholder="만 나이를 입력하세요 (예: 35)" required>
+                        <label for="gender">성별</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">-- 선택 --</option>
+                            <option value="male">남성</option>
+                            <option value="female">여성</option>
+                        </select>
+                        <button type="submit" class="cta-btn">무료 견적 요청하기</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>실비보험 암보험, 왜 함께 준비해야 할까요?</h2>
+                <p>실비보험(실손의료보험)과 암보험은 많은 사람이 가입하는 필수 보험이지만, 보장하는 영역이 명확하게 다릅니다. 실비보험은 질병이나 상해로 인해 발생한 실제 병원비를 보장합니다. MRI, 비급여 주사, 입원비 등 건강보험이 적용되지 않는 비급여 항목까지 일정 부분 보장하여, 갑작스러운 의료비 지출에 대비할 수 있게 해줍니다. 그러나 실비보험은 치료비 자체에만 초점을 맞추고 있어, 암과 같이 고액의 치료비 외에 간병비나 생활비가 필요한 중대 질병에는 한계가 있습니다.</p>
+                <p>반면, 암보험은 암 진단 시 고액의 진단금을 일시불로 지급하는 것이 주된 목적입니다. 이 진단금은 치료비는 물론, 치료 기간 동안의 생활비, 간병비, 요양비 등으로 자유롭게 사용할 수 있습니다. 특히 2026년 이후에는 의료 기술 발달로 암 치료법이 다양해지고 치료 기간이 길어짐에 따라, 경제 활동 중단으로 인한 소득 상실에 대비하는 것이 더욱 중요해지고 있습니다. 실비보험으로 치료비를 보장받고, 암보험 진단금으로 생활 안정을 도모하는 것이 현명한 보험 설계 전략입니다.</p>
+                <p>결론적으로 실비보험은 '치료비'를, 암보험은 '생활비 및 간병비'를 대비하는 보험이므로, 두 가지 보험을 모두 갖추는 것이 강력한 재정적 방패막이 될 수 있습니다. 특히 40대 이상 연령층에서 실비보험 암보험 장단점을 꼼꼼히 비교하여 가입하는 것이 필수적입니다.</p>
+
+                <h3>핵심 용어 정리: 실비보험과 암보험의 차이점</h3>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>구분</th>
+                            <th>실비보험 (실손의료보험)</th>
+                            <th>암보험</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>보장 목적</td>
+                            <td>실제 발생한 의료비 보상 (입원, 통원, 약제비 등)</td>
+                            <td>암 진단 시 정해진 금액(진단금) 지급</td>
+                        </tr>
+                        <tr>
+                            <td>보장 범위</td>
+                            <td>질병 및 상해 전반 (특정 비급여 항목 포함)</td>
+                            <td>암 진단, 암 수술, 암 입원 등 암 관련 항목</td>
+                        </tr>
+                        <tr>
+                            <td>보험료 산정 방식</td>
+                            <td>갱신형 (1년 또는 3년마다 갱신)</td>
+                            <td>갱신형 또는 비갱신형 선택 가능</td>
+                        </tr>
+                        <tr>
+                            <td>가입 형태</td>
+                            <td>단독형 (특약 추가 가능)</td>
+                            <td>단독형 또는 종합보험 특약</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>2026년 실비보험 가입 트렌드: 4세대 실비보험 핵심 분석</h3>
+                <p>2021년 7월 출시된 4세대 실비보험은 2026년 현재까지도 실비보험의 표준으로 자리 잡고 있습니다. 4세대 실비보험은 기존 세대와 달리 보험금 청구 이력에 따른 보험료 차등제(할증/할인)를 도입했습니다. 이는 의료 쇼핑을 방지하고 보험금 지급액이 늘어나는 것을 막기 위한 조치입니다.</p>
+                <p>4세대 실비보험의 가장 큰 특징은 비급여 항목에 대한 자기부담금이 30%로 높아졌다는 점입니다. 대신 보험료 자체는 저렴하게 책정되어, 의료 이용이 적은 사람들에게 유리합니다. 갱신 시에는 비급여 보험료가 할증될 수 있으나, 할인을 받는 경우도 있으므로 개인의 건강 상태와 의료 이용 패턴을 고려하여 가입하는 것이 중요합니다. 특히 젊은 층이나 건강한 사람에게 4세대 실비보험은 실질적인 보험료 절약 팁이 될 수 있습니다.</p>
+
+                <h3>암보험 진단금, '얼마'가 적절할까요?</h3>
+                <p>암보험 진단금의 적정 금액은 가입자의 나이, 소득 수준, 가족력 등에 따라 달라집니다. 일반적으로 암 치료 기간 동안의 생활비와 간병비, 그리고 비급여 항암치료 비용 등을 고려해 최소 3,000만 원에서 5,000만 원 사이를 권장합니다. 특히 고액암(간암, 폐암, 췌장암 등)에 대한 보장은 일반암보다 높은 진단금을 책정하는 것이 좋습니다.</p>
+                <p>또한 암보험 가입 시에는 진단금의 지급 조건과 보장 범위를 꼼꼼히 확인해야 합니다. 소액암(갑상선암, 제자리암 등)으로 분류되는 암은 진단금이 일반암의 10~20% 수준으로 적게 책정되는 경우가 많으므로, 이 부분을 명확히 확인하는 것이 좋습니다. 최근에는 갑상선암 발병률이 높기 때문에 관련 보장을 강화한 상품도 인기가 많습니다.</p>
+
+                <div class="data-visualization">
+                    <h4><span style="color:var(--btn-color);">표 1.</span> 연령대별 암보험 평균 가입 금액 (2025년 기준)</h4>
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>연령대</th>
+                                <th>주요 가입 목적</th>
+                                <th>평균 진단금 (권장)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>20대~30대</td>
+                                <td>조기 발병 대비, 저렴한 보험료</td>
+                                <td>3,000만원 ~ 4,000만원</td>
+                            </tr>
+                            <tr>
+                                <td>40대~50대</td>
+                                <td>가족력 대비, 고액암 대비</td>
+                                <td>5,000만원 ~ 7,000만원</td>
+                            </tr>
+                            <tr>
+                                <td>60대 이상</td>
+                                <td>노후 간병비 및 생활비 대비</td>
+                                <td>3,000만원 ~ 5,000만원</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>실비보험 암보험 가입 시 체크리스트: 장단점 비교 및 절약 노하우</h2>
+
+                <h3>1. 갱신형 vs 비갱신형: 암보험 가입 시 중요한 선택</h3>
+                <p>암보험을 선택할 때 가장 중요한 요소 중 하나는 갱신형과 비갱신형 중 무엇을 선택할지 결정하는 것입니다. 비갱신형은 처음 가입 시 보험료가 갱신형보다 비싸지만, 만기 시점까지 보험료 변동이 없습니다. 반면 갱신형은 처음 보험료는 저렴하지만 갱신 시점(보통 10년, 20년)마다 보험료가 상승할 수 있습니다.</p>
+                <p>젊은 나이에 가입할 경우 총 납입 보험료를 고려하면 비갱신형이 장기적으로 유리할 수 있습니다. 특히 40대 이상이거나 장기간 보장을 원한다면 비갱신형을 추천합니다. 그러나 당장의 보험료 부담이 크다면 갱신형을 선택하는 것도 하나의 방법입니다. 비갱신형 암보험을 저렴한 곳에서 찾으려면 여러 보험사의 상품을 비교하는 것이 필수적입니다.</p>
+
+                <h3>2. 면책 기간과 감액 기간을 확인하세요</h3>
+                <p>암보험은 가입 즉시 보장이 시작되지 않습니다. 대부분의 보험사는 계약일로부터 90일간의 '면책 기간'을 설정합니다. 이 기간 안에 암이 진단되면 보험금을 한 푼도 받을 수 없습니다. 또한 '감액 기간'(보통 1년 또는 2년)이 있어, 이 기간 안에 진단되면 진단금의 50%만 지급합니다. 따라서 암보험 가입을 미루다가 뒤늦게 가입하는 경우 손해를 볼 수 있으므로, 건강할 때 미리 준비하는 것이 중요합니다.</p>
+
+                <h3>3. 실비보험 암보험 저렴한곳 찾는 방법: 내돈내산 후기 기반</h3>
+                <p>실비보험과 암보험을 저렴하게 가입하는 가장 확실한 방법은 여러 보험사의 상품을 비교하는 것입니다. 보험사별로 손해율과 운영 방침이 다르기 때문에, 동일한 조건이라도 보험료가 수만 원까지 차이 날 수 있습니다. 특히 온라인 비교 사이트를 이용하면 여러 보험사의 실시간 견적을 한 번에 비교할 수 있어 시간을 절약하고 최적의 상품을 찾을 수 있습니다.</p>
+                <p>많은 내돈내산 후기들을 살펴보면, 보험 설계사를 통하지 않고 직접 다이렉트로 가입하는 것이 평균 10%~20% 저렴한 것으로 나타납니다. 불필요한 특약을 제외하고 핵심 보장만 선택하는 것도 보험료를 절약하는 중요한 팁입니다.</p>
+
+                <h3>4. 보험료 절약을 위한 팁: 특약과 할인 항목 활용</h3>
+                <ul>
+                    <li><strong>특약 선택 신중하게:</strong> 실비보험이나 암보험에 가입할 때, 필요 없는 특약(예: 운전자 보험 특약, 골절 진단비 등)을 추가하면 보험료가 불필요하게 상승합니다. 핵심 보장 위주로 가입하고 필요한 특약만 최소한으로 선택하세요.</li>
+                    <li><strong>주요 질환 보장 강화:</strong> 가족력이 있는 질환(예: 고혈압, 당뇨, 심장질환 등)과 관련된 특약을 추가하거나, 암보험의 경우 고액암 보장을 강화하는 것이 좋습니다.</li>
+                    <li><strong>무사고 할인:</strong> 실비보험의 경우 4세대 보험료 차등제에 따라 무사고 기간이 길어질수록 보험료 할인 혜택을 받을 수 있습니다.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>실비보험 암보험 Q&A: 자주 묻는 질문 총정리</h2>
+
+                <div class="faq-item">
+                    <h3>Q. 기존 실비보험 가입자도 4세대 실비보험으로 전환해야 할까요?</h3>
+                    <p>A. 기존 실비보험(1~3세대) 가입자는 4세대 실비보험보다 보장 범위가 넓고 자기부담금이 낮다는 장점이 있습니다. 다만 보험료가 꾸준히 상승하는 부담이 있습니다. 의료 이용량이 적고 보험료 부담이 크다면 4세대로 전환을 고려할 수 있지만, 전환 시 기존의 넓은 보장(도수치료, 비급여 주사 등)이 축소될 수 있으므로 전문가와 충분히 상담 후 결정해야 합니다.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Q. 암보험 가입 시 고혈압이나 당뇨병이 있어도 가입할 수 있나요?</h3>
+                    <p>A. 네, 가능합니다. 최근에는 만성 질환자(유병자)를 위한 유병자 보험이 출시되어 고혈압, 당뇨병 환자도 가입할 수 있습니다. 다만 일반 보험보다 보험료가 다소 높게 책정되거나 보장에 일부 제한이 있을 수 있습니다. 유병자 보험 가입 시에도 여러 상품의 보장 내용과 금액을 비교해 보는 것이 중요합니다.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h3>Q. 실비보험 암보험 청구 방법과 절차는 어떻게 되나요?</h3>
+                    <p>A. 실비보험 청구는 병원 진료 후 진료비 계산서, 영수증, 진료비 세부내역서 등을 첨부하여 보험사에 제출합니다. 대부분의 보험사는 모바일 앱을 통해 간편하게 청구할 수 있습니다. 암보험 진단금 청구는 암 진단서와 함께 보험사에 청구하면 됩니다. 보험금 청구 시 서류가 누락되지 않도록 주의해야 합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>함께 많이 찾는 키워드 (연관 검색어 분석)</h2>
+                <ul class="keyword-list">
+                    <li>#실비보험료</li>
+                    <li>#암보험 순위</li>
+                    <li>#실비보험 4세대</li>
+                    <li>#암보험 진단금</li>
+                    <li>#실비보험 비갱신</li>
+                    <li>#암보험 가입 연령</li>
+                    <li>#실비보험 비교 사이트</li>
+                    <li>#암보험 저렴한곳</li>
+                    <li>#실비보험 장단점</li>
+                    <li>#암보험 차이점</li>
+                    <li>#실비보험 가격</li>
+                    <li>#암보험 예상 금액</li>
+                    <li>#유병자 실비보험</li>
+                    <li>#유병자 암보험</li>
+                    <li>#실비보험 청구 방법</li>
+                    <li>#암보험 내돈내산 후기</li>
+                    <li>#갑상선암 진단비</li>
+                    <li>#갱신형 비갱신형 차이</li>
+                    <li>#2026년 보험료 인상</li>
+                    <li>#실비보험 추천</li>
+                    <li>#암보험 추천</li>
+                    <li>#실손의료보험</li>
+                    <li>#암보험 면책 기간</li>
+                    <li>#암보험 감액 기간</li>
+                    <li>#50대 실비보험료</li>
+                    <li>#40대 암보험 추천</li>
+                    <li>#실비보험 특약</li>
+                    <li>#암보험 가입 조건</li>
+                    <li>#암보험 싼곳</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h2>신뢰할 수 있는 외부 자료 및 참고 링크</h2>
+                <ul>
+                    <li><a href="https://www.fss.or.kr/" target="_blank" rel="noopener">금융감독원 (FSS)</a> - 금융소비자 정보 포털 '파인'에서 실손보험 정보 및 유의사항 확인 가능</li>
+                    <li><a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단 (NHIS)</a> - 국민건강보험 보장 범위 및 의료비 지원 제도 관련 정보 제공</li>
+                    <li><a href="https://www.e-insmarket.or.kr/index.user" target="_blank" rel="noopener">보험다모아 (보험협회)</a> - 공정하고 객관적인 보험 상품 가격 및 보장 내용 비교 서비스 제공</li>
+                    <li><a href="https://ko.wikipedia.org/wiki/%EC%8B%A4%EC%86%90%EC%9D%98%EB%A3%8C%EB%B3%B4%ED%97%98" target="_blank" rel="noopener">실손의료보험 - 위키백과</a> - 실손의료보험에 대한 개념적 설명 및 역사적 배경 정보</li>
+                    <li><a href="https://www.koreatimes.com/article/1373573" target="_blank" rel="noopener">더 코리아 타임즈 기사</a> - 2024년 실비보험 제도 변화 및 소비자 유의사항 보도</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <h3>맞춤 보험료 계산 시뮬레이션</h3>
+                <p>가입자의 나이와 성별, 희망하는 보장 금액에 따른 예상 보험료를 시뮬레이션 해보세요. 정확한 견적은 전문가 상담을 통해 확인 가능합니다.</p>
+                <form id="insuranceCalcForm" onsubmit="calculateSimulation(); return false;">
+                    <label for="calcAge">나이</label>
+                    <input type="number" id="calcAge" name="calcAge" min="20" max="70" placeholder="만 나이를 입력하세요 (예: 40)" required>
+
+                    <label for="calcGender">성별</label>
+                    <select id="calcGender" name="calcGender" required>
+                        <option value="">-- 선택 --</option>
+                        <option value="male">남성</option>
+                        <option value="female">여성</option>
+                    </select>
+
+                    <label for="calcType">희망 보험 종류</label>
+                    <select id="calcType" name="calcType" required>
+                        <option value="">-- 선택 --</option>
+                        <option value="silbi">4세대 실비보험</option>
+                        <option value="cancer_nonrenewal">암보험 (비갱신형)</option>
+                        <option value="cancer_renewal">암보험 (갱신형)</option>
+                    </select>
+
+                    <input type="submit" value="예상 보험료 계산하기" class="cta-btn">
+                </form>
+            </div>
+        </section>
     </main>
-  </body>
-</html>
+
+    <footer>
+        <div class="container">
+            <p><strong>실비보험 암보험 비교센터</strong> &copy; 2026 All Rights Reserved.</p>
+            <p>
+                <a href="#">개인정보처리방침</a> |
+                <a href="#">이용약관</a> |
+                <a href="#">문의하기</a>
+            </p>
+            <p>본 사이트는 보험 상품 비교 정보를 제공하며, 실제 계약은 보험사와 직접 진행됩니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ 토글 기능
+        document.querySelectorAll('.faq-item h3').forEach(item => {
+            item.addEventListener('click', event => {
+                const parent = item.parentElement;
+                parent.classList.toggle('active');
+            });
+        });
+
+        // 예상 보험료 계산 시뮬레이션 (간단한 예시)
+        function calculateSimulation() {
+            const age = document.getElementById('calcAge').value;
+            const gender = document.getElementById('calcGender').value;
+            const type = document.getElementById('calcType').value;
+
+            if (!age || !gender || !type) {
+                alert('모든 항목을 선택해 주세요.');
+                return;
+            }
+
+            let baseRate = 0;
+            if (type === 'silbi') {
+                baseRate = 15000;
+                baseRate += (age > 40 ? 10000 : 0);
+                baseRate += (gender === 'female' ? -3000 : 0); // 여성은 실비보험료가 다소 저렴한 경향
+            } else if (type === 'cancer_nonrenewal') {
+                baseRate = 50000;
+                baseRate += (age > 40 ? 25000 : 0);
+                baseRate += (gender === 'female' ? 5000 : 0); // 여성은 암보험료가 다소 높은 경향
+            } else if (type === 'cancer_renewal') {
+                baseRate = 20000;
+                baseRate += (age > 40 ? 10000 : 0);
+                baseRate += (gender === 'female' ? 3000 : 0);
+            }
+
+            alert(`예상 ${type === 'silbi' ? '실비보험료' : '암보험료'}는 약 ${baseRate.toLocaleString()}원 입니다. (정확한 금액은 상담을 통해 확인하세요)`);
+        }
+    </script>
+
+  
